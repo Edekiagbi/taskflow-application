@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+namespace: taskflow
+patches:
+  - path: replica-patch.yaml
+images:
+  - name: DOCKERHUB_USERNAME/taskflow-backend
+    newName: DOCKERHUB_USERNAME/taskflow-backend
+    newTag: sha
+  - name: DOCKERHUB_USERNAME/taskflow-frontend
+    newName: DOCKERHUB_USERNAME/taskflow-frontend
+    newTag: sha

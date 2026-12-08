@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 231 7% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 231 7% 16%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 231 7% 16%;
+    --primary: 245 61% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 231 7% 16%;
+    --muted: 220 14% 97%;
+    --muted-foreground: 225 4% 59%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 231 7% 16%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 8% 90%;
+    --input: 225 8% 90%;
+    --ring: 245 61% 62%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    @apply bg-taskflow-canvas font-sans text-taskflow-ink antialiased;
+    font-size: 12px;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #dcd8fa;
+    color: #25262b;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6c63d9;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .main-scroll > [data-radix-scroll-area-viewport] > div {
+    display: block !important;
+    min-width: 0 !important;
+  }
+
+  .taskflow-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d7d8dd transparent;
+  }
+
+  .taskflow-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .taskflow-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .taskflow-scroll::-webkit-scrollbar-thumb {
+    background-color: #d7d8dd;
+    border-radius: 9999px;
+  }
+
+  .taskflow-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #c2c4cb;
+  }
+
+  .timeline-grid-lines {
+    background-image: linear-gradient(
+      to right,
+      #f3f3f5 0,
+      #f3f3f5 1px,
+      transparent 1px,
+      transparent 50%,
+      #f7f7f8 50%,
+      #f7f7f8 calc(50% + 1px),
+      transparent calc(50% + 1px),
+      transparent 100%
+    );
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
