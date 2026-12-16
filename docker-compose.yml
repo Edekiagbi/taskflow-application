@@ -20,7 +20,7 @@ services:
     environment:
       NODE_ENV: development
       PORT: 4000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-taskflow}:${POSTGRES_PASSWORD:-taskflow-password}@postgres:5432/${POSTGRES_DB:-taskflow}
+      DATABASE_URL: postgresql://Taskflowdb:Taskflowdb@taskflowdb.c63ai0w68t37.us-east-1.rds.amazonaws.com:5432/Taskflowdb
       JWT_SECRET: ${JWT_SECRET:-change-me-in-development}
       CORS_ORIGIN: http://localhost:3000
     depends_on:
